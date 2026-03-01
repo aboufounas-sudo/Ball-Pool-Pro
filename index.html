@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 Ball Pool Pro</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ====== LOGIN / REGISTER SCREEN ====== -->
+    <div id="auth-screen" class="screen active-screen">
+        <div class="auth-container">
+            <div class="auth-logo">
+                <div class="logo-ball">8</div>
+                <h1>Ball Pool <span>Pro</span></h1>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Connexion</button>
+                <button class="auth-tab" data-tab="register">Inscription</button>
+            </div>
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="login-username" placeholder="Nom d'utilisateur" required autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Mot de passe" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="auth-btn">Se connecter</button>
+                <div id="login-error" class="auth-error"></div>
+            </form>
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form">
+                <div class="input-group">
+                    <i class="fas fa-user-plus"></i>
+                    <input type="text" id="reg-username" placeholder="Nom d'utilisateur" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="reg-password" placeholder="Mot de passe" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-image"></i>
+                    <select id="reg-avatar">
+                        <option value="0">🧑 Avatar 1</option>
+                        <option value="1">👨 Avatar 2</option>
+                        <option value="2">👩 Avatar 3</option>
+                        <option value="3">🧔 Avatar 4</option>
+                        <option value="4">👱 Avatar 5</option>
+                        <option value="5">🦸 Avatar 6</option>
+                    </select>
+                </div>
+                <button type="submit" class="auth-btn">Créer un compte</button>
+                <div id="register-error" class="auth-error"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ====== MAIN MENU SCREEN ====== -->
+    <div id="menu-screen" class="screen">
+        <div class="menu-fullscreen">
+            <!-- Top Navigation Bar -->
+            <div class="menu-topbar">
+                <div class="topbar-profile">
+                    <div class="topbar-avatar" id="menu-avatar"></div>
+                    <div class="topbar-profile-info">
+                        <span class="topbar-name" id="menu-username">Player</span>
+                        <div class="topbar-level-badge" id="menu-level-badge">
+                            <i class="fas fa-star"></i>
+                            <span id="menu-level-num">1</span>
+                        </div>
+                        <div class="topbar-xp-bar">
+                            <div class="topbar-xp-fill" id="menu-xp-fill"></div>
+                            <span class="topbar-xp-text" id="menu-xp-text">0/8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="topbar-items">
+                    <div class="topbar-item" id="btn-profile">
+                        <i class="fas fa-trophy"></i>
+                        <span>Queues</span>
+                    </div>
+                    <div class="topbar-item" id="btn-rewards">
+                        <i class="fas fa-gift"></i>
+                        <span>Récompenses</span>
+                    </div>
+                    <div class="topbar-item" id="btn-stats">
+                        <i class="fas fa-star"></i>
+                        <span>Classements</span>
+                    </div>
+                    <div class="topbar-item" id="btn-shop">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Boutique</span>
+                    </div>
+                </div>
+                <div class="topbar-currency">
+                    <div class="currency-box coins-box">
+                        <i class="fas fa-coins"></i>
+                        <span id="menu-coins">1000</span>
+                        <button class="currency-add">+</button>
+                    </div>
+                    <div class="currency-box cash-box">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span id="menu-cash">5</span>
+                        <button class="currency-add">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logo -->
+            <div class="menu-logo-area">
+                <div class="menu-logo">
+                    <div class="logo-8ball">8</div>
+                    <div class="logo-text">
+                        <span class="logo-pool">POOL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="menu-cards-row">
+                <div class="action-card card-play1v1" data-bet="100">
+                    <div class="card-arrow"><i class="fas fa-arrow-down"></i></div>
+                    <div class="card-icon">🎱</div>
+                    <div class="card-title">Jouer</div>
+                    <div class="card-subtitle">1 contre 1</div>
+                </div>
+                <div class="action-card card-minigames" data-bet="250">
+                    <div class="card-icon"><i class="fas fa-gamepad"></i></div>
+                    <div class="card-title">Jouer</div>
+                    <div class="card-subtitle">Mini-jeux</div>
+                </div>
+                <div class="action-card card-friends" data-bet="500">
+                    <div class="card-icon"><i class="fas fa-user-friends"></i></div>
+                    <div class="card-title">Jouer</div>
+                    <div class="card-subtitle">avec des amis</div>
+                </div>
+                <div class="action-card card-training" data-bet="0">
+                    <div class="card-icon"><i class="fas fa-dumbbell"></i></div>
+                    <div class="card-title">Entraînement</div>
+                    <div class="card-subtitle">Hors-ligne</div>
+                </div>
+            </div>
+
+            <!-- Bottom action bar -->
+            <div class="menu-bottom-icons">
+                <button class="bottom-icon-btn" id="btn-gifts">
+                    <i class="fas fa-gift"></i>
+                    <span class="notif-badge">1</span>
+                </button>
+                <button class="bottom-icon-btn" id="btn-social">
+                    <i class="fas fa-users"></i>
+                </button>
+                <div class="bottom-spacer"></div>
+                <button class="bottom-icon-btn btn-logout" id="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+
+            <!-- Decorative pool balls at bottom -->
+            <div class="menu-deco-balls">
+                <div class="deco-ball ball-14">14</div>
+                <div class="deco-ball ball-5">5</div>
+                <div class="deco-ball ball-cue"></div>
+                <div class="deco-ball ball-1">1</div>
+                <div class="deco-ball ball-2">2</div>
+                <div class="deco-ball ball-3">3</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== STATS MODAL ====== -->
+    <div id="stats-modal" class="modal">
+        <div class="modal-content stats-content">
+            <button class="modal-close" id="close-stats">&times;</button>
+            <h2><i class="fas fa-chart-bar"></i> Statistiques</h2>
+            <div class="stats-grid" id="stats-grid"></div>
+            <h3>Historique des matchs</h3>
+            <div class="match-history" id="match-history"></div>
+        </div>
+    </div>
+
+    <!-- ====== PROFILE MODAL ====== -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-content profile-content">
+            <button class="modal-close" id="close-profile">&times;</button>
+            <h2><i class="fas fa-user-cog"></i> Profil</h2>
+            <form id="profile-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="prof-username" placeholder="Nouveau nom">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-image"></i>
+                    <select id="prof-avatar">
+                        <option value="0">🧑 Avatar 1</option>
+                        <option value="1">👨 Avatar 2</option>
+                        <option value="2">👩 Avatar 3</option>
+                        <option value="3">🧔 Avatar 4</option>
+                        <option value="4">👱 Avatar 5</option>
+                        <option value="5">🦸 Avatar 6</option>
+                    </select>
+                </div>
+                <button type="submit" class="auth-btn">Sauvegarder</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ====== GAME SCREEN ====== -->
+    <div id="game-screen" class="screen">
+        <!-- Top HUD -->
+        <div id="game-hud">
+            <button id="hud-menu-btn"><i class="fas fa-bars"></i></button>
+            <div id="hud-left" class="hud-player">
+                <div class="hud-avatar" id="hud-p1-avatar"></div>
+                <div class="hud-info">
+                    <span class="hud-name" id="hud-p1-name">Player 1</span>
+                    <div class="hud-balls" id="hud-p1-balls"></div>
+                </div>
+                <div class="hud-level" id="hud-p1-level">1</div>
+            </div>
+            <div id="hud-center">
+                <div id="hud-bet-icon"><i class="fas fa-trophy"></i></div>
+                <div id="hud-bet-amount">100</div>
+            </div>
+            <div id="hud-right" class="hud-player">
+                <div class="hud-level" id="hud-p2-level">1</div>
+                <div class="hud-info right">
+                    <span class="hud-name" id="hud-p2-name">Player 2</span>
+                    <div class="hud-balls" id="hud-p2-balls"></div>
+                </div>
+                <div class="hud-avatar" id="hud-p2-avatar"></div>
+            </div>
+            <div id="hud-spin-btn">
+                <div class="spin-ball" id="spin-ball-icon"></div>
+            </div>
+        </div>
+
+        <!-- Turn Indicator -->
+        <div id="turn-bar">
+            <div id="turn-bar-fill"></div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div id="game-area">
+            <!-- Power Bar (Left) -->
+            <div id="power-bar-vertical">
+                <div id="power-track">
+                    <div id="power-fill-v"></div>
+                </div>
+            </div>
+
+            <!-- Canvas -->
+            <div id="canvas-wrapper">
+                <canvas id="poolCanvas"></canvas>
+            </div>
+
+            <!-- Spin Control (Right) -->
+            <div id="spin-control">
+                <div id="spin-pad">
+                    <div id="spin-dot"></div>
+                </div>
+                <span class="spin-label">SPIN</span>
+            </div>
+        </div>
+
+        <!-- Message -->
+        <div id="game-message"></div>
+    </div>
+
+    <!-- ====== REWARDS MODAL ====== -->
+    <div id="rewards-modal" class="modal">
+        <div class="modal-content rewards-content">
+            <button class="modal-close" id="close-rewards">&times;</button>
+            <h2><i class="fas fa-gift"></i> Récompenses</h2>
+            <div class="rewards-streak-info" id="rewards-streak-info"></div>
+            <div class="rewards-grid" id="rewards-grid"></div>
+            <div id="reward-claim-msg" class="reward-claim-msg"></div>
+        </div>
+    </div>
+
+    <!-- ====== REWARD OPEN ANIMATION MODAL ====== -->
+    <div id="reward-open-modal" class="modal">
+        <div class="modal-content reward-open-content">
+            <div class="reward-open-box" id="reward-open-box">
+                <div class="reward-open-icon" id="reward-open-icon"></div>
+                <div class="reward-open-title" id="reward-open-title"></div>
+                <div class="reward-open-desc" id="reward-open-desc"></div>
+            </div>
+            <button class="auth-btn" id="reward-open-ok">Super !</button>
+        </div>
+    </div>
+
+    <!-- ====== SHOP MODAL ====== -->
+    <div id="shop-modal" class="modal">
+        <div class="modal-content shop-content">
+            <button class="modal-close" id="close-shop">&times;</button>
+            <h2><i class="fas fa-shopping-cart"></i> Boutique – Queues de Billard</h2>
+            <div class="shop-balance">
+                <span><i class="fas fa-coins"></i> <span id="shop-coins">0</span></span>
+                <span><i class="fas fa-money-bill-wave"></i> <span id="shop-cash">0</span></span>
+            </div>
+            <div class="shop-grid" id="shop-grid"></div>
+        </div>
+    </div>
+
+    <!-- ====== GAME OVER MODAL ====== -->
+    <div id="gameover-modal" class="modal">
+        <div class="modal-content gameover-content">
+            <div id="go-result"></div>
+            <div id="go-coins"></div>
+            <div id="go-xp"></div>
+            <button class="auth-btn" id="go-btn">Continuer</button>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
